@@ -535,6 +535,10 @@
 
   /* projeto final do nível */
   .project-task{ text-align:left; line-height:1.55; }
+  .projeto-anterior{ background:var(--bg-1); border:1px dashed var(--locked); border-radius:12px; padding:12px 14px; margin:14px 0 4px; font-size:0.88rem; line-height:1.5; }
+  .projeto-anterior-titulo{ font-weight:700; margin-bottom:6px; }
+  .projeto-anterior-texto{ white-space:pre-wrap; color:var(--text); }
+  .projeto-anterior-mat{ margin-top:6px; color:var(--text-dim); font-size:0.82rem; white-space:pre-wrap; }
   .project-label{ display:block; font-size:0.85rem; font-weight:600; color:var(--text); margin:16px 0 6px; }
   .project-hint{ font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--text-dim); text-align:center; margin:-8px 0 12px; }
   .project-hint.late{ color:var(--danger); }
@@ -2235,12 +2239,17 @@
       <div class="stage-title">Projeto do Nível ${nivel}</div>
       <div class="projeto-aval" id="projeto-aval" style="display:none;"></div>
       <div class="placeholder-card project-task" style="border-style:solid;color:var(--text);">
+        ${nivel >= 2 ? '<strong>Atualiza o teu projeto para que integre esta última matéria.</strong><br><br>' : ''}
         <strong>Pensa num projeto de como se pode ensinar estes conhecimentos aos colegas de forma a não perderem o interesse e aplicarem o que aprendem no dia-a-dia.</strong><br><br>
         Este trabalho é individual.<br>
         Deves mostrar que refletiste sobre a tarefa e propor algo que seja possível fazer.
       </div>
+      ${nivel >= 2 ? `<div class="projeto-anterior" id="projeto-anterior">
+        <div class="projeto-anterior-titulo">📄 O teu projeto do Nível ${nivel - 1} (só para leres)</div>
+        <div class="projeto-anterior-texto" id="projeto-anterior-texto">A carregar…</div>
+      </div>` : ''}
       <div class="stage-progress" style="margin-top:14px;">1.º Faz primeiro um rascunho no teu caderno.<br>2.º Depois passa a versão final para aqui.</div>
-      <label class="project-label" for="project-text">A tua proposta de projeto</label>
+      <label class="project-label" for="project-text">${nivel >= 2 ? 'A tua proposta de projeto (atualizada)' : 'A tua proposta de projeto'}</label>
       <textarea class="reflect-textarea" id="project-text" style="min-height:220px;" placeholder="Escreve aqui a tua proposta..."></textarea>
       <label class="project-label" for="project-material">Que material precisas para o teu projeto?</label>
       <textarea class="reflect-textarea" id="project-material" placeholder="Ex.: cartolinas, computador, bola, cronómetro..."></textarea>
@@ -2252,6 +2261,25 @@
       <div class="id-error" id="project-next-error"></div>
       <button class="complete-btn" id="project-next-btn">${consulta ? 'Voltar' : 'Ir para o quiz'}</button>
     `;
+
+    // Projeto do nível anterior, só para ler (Níveis 2 a 5): primeiro o que está neste
+    // computador, depois o que está na folha (vale noutro computador).
+    if(nivel >= 2){
+      const antTexto = document.getElementById('projeto-anterior-texto');
+      const mostrarAnterior = (texto, material) => {
+        if(!antTexto) return;
+        if(!String(texto || '').trim()){ antTexto.textContent = 'Não encontrámos o teu projeto do nível anterior.'; return; }
+        antTexto.innerHTML = escHtml(texto) + (String(material || '').trim()
+          ? `<div class="projeto-anterior-mat">Material: ${escHtml(material)}</div>` : '');
+      };
+      const local = loadProjectDraft(nivel - 1);
+      if(local && String(local.proposta || '').trim()) mostrarAnterior(local.proposta, local.material);
+      fetchRespostas(nivel - 1).then(j => {
+        if(activeLevel !== nivel) return;
+        if(j && j.projeto && String(j.projeto.texto || '').trim()) mostrarAnterior(j.projeto.texto, j.projeto.material);
+        else if(!(local && String(local.proposta || '').trim())) mostrarAnterior('', '');
+      });
+    }
 
     const textEl = document.getElementById('project-text');
     const materialEl = document.getElementById('project-material');
