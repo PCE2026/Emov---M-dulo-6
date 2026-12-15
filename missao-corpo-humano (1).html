@@ -1226,7 +1226,7 @@
 
   function describeStep(step){
     if(!step) return '';
-    if(step.type === 'docs') return 'Documentos e perguntas';
+    if(step.type === 'docs') return NIVEIS_SEM_PERGUNTAS.includes(activeLevel) ? 'Documentos' : 'Documentos e perguntas';
     if(step.type === 'project') return 'Projeto';
     if(step.type === 'quiz') return 'Quiz final';
     return '';
@@ -1423,7 +1423,7 @@
       const projetoSemNota = d.projeto.entregue ? '⏳ Projeto: por avaliar' : '✖ Projeto: por enviar';
       html += `<div class="aval-nivel"><h3>Nível ${n} — ${l.name}</h3><ul>
         ${itemAval('Caderno diário', d.caderno, '⏳ Caderno diário: por avaliar')}
-        ${itemAval('Perguntas', p.nota, perguntasSemNota)}
+        ${p.esperadas ? itemAval('Perguntas', p.nota, perguntasSemNota) : ''}
         ${itemAval('Projeto', d.projeto.nota, projetoSemNota)}
         ${d.projeto.comentario ? `<li class="aval-coment">💬 ${escAval(d.projeto.comentario)}</li>` : ''}
         ${itemAval('Trabalho de sala', d.sala, '⏳ Trabalho de sala: por avaliar')}
@@ -1687,20 +1687,24 @@
     });
     const sala = numNota(j.sala);
     const esperadas = levelQuestions(nivel).length;
+    const semPerguntas = esperadas === 0;
     // Nota das perguntas: só quando todas as perguntas do nível estiverem avaliadas.
-    const perguntas = (bem + parcial + nao) >= esperadas ? r1((bem * 14 + parcial * 10) / esperadas) : null;
-    const completo = caderno !== null && perguntas !== null && projeto !== null && sala !== null;
-    const capacidades = completo ? r1(0.20 * caderno + 0.10 * perguntas + 0.40 * projeto + 0.30 * sala) : null;
+    const perguntas = semPerguntas ? null : (bem + parcial + nao) >= esperadas ? r1((bem * 14 + parcial * 10) / esperadas) : null;
+    // Níveis sem perguntas: caderno 20% + projeto 40% + trabalho de sala 40%.
+    const completo = caderno !== null && (semPerguntas || perguntas !== null) && projeto !== null && sala !== null;
+    const capacidades = !completo ? null : semPerguntas
+      ? r1(0.20 * caderno + 0.40 * projeto + 0.40 * sala)
+      : r1(0.20 * caderno + 0.10 * perguntas + 0.40 * projeto + 0.30 * sala);
     const parte = (nome, v, falta) => `${nome} ${v === null ? falta : fmtNota(v) + '/20'}`;
     notaNivelBanner.innerHTML = `
       <div>🏅 Capacidades do nível: <strong>${capacidades === null ? 'aparece quando tudo estiver avaliado' : fmtNota(capacidades) + ' de 20'}</strong>
         · Quiz: <strong>${quiz === null ? 'por fazer' : fmtNota(quiz) + ' de 20'}</strong></div>
       <div class="nota-nivel-partes">${[
         parte('Caderno', caderno, 'por avaliar'),
-        parte('Perguntas', perguntas, 'por avaliar'),
+        semPerguntas ? null : parte('Perguntas', perguntas, 'por avaliar'),
         parte('Projeto', projeto, 'por avaliar'),
         parte('Trabalho de sala', sala, 'por avaliar'),
-      ].join(' · ')}</div>
+      ].filter(Boolean).join(' · ')}</div>
       ${capacidades === null || capacidades < 20 ? `<div class="nota-nivel-conselho">💡 ${CONSELHO_TEXTO}</div>` : ''}
       ${(() => {
         const falta = tarefasEmFalta(nivel, j);
@@ -1796,9 +1800,14 @@
     ],
   };
 
+  // Níveis sem perguntas: só documentos (para o caderno) → projeto → quiz.
+  // Nestes níveis o peso das perguntas passa para o trabalho de sala (40%).
+  const NIVEIS_SEM_PERGUNTAS = [4, 5];
+
   // Perguntas de cada documento (2 por documento). O "momento" identifica a pergunta na folha.
   function levelQuestions(nivel){
     const out = [];
+    if(NIVEIS_SEM_PERGUNTAS.includes(nivel)) return out;
     let k = 0;
     if(PERGUNTAS_POR_NIVEL[nivel]){
       PERGUNTAS_POR_NIVEL[nivel].forEach((q, i) => {
@@ -1869,7 +1878,9 @@
           // No Nível 1 (com tentativas) cada tentativa já foi enviada para a folha.
           if(!getLevelQuiz(nivel).tentativas) sendMissaoResultado(nivel, student, quizResult);
         }
-        const headline = `Concluíste o ${nivel}.º nível. A tua classificação vai depender das tuas reflexões, do projeto e do quiz.`;
+        const headline = NIVEIS_SEM_PERGUNTAS.includes(nivel)
+          ? `Concluíste o ${nivel}.º nível. A tua classificação vai depender do caderno, do projeto, do trabalho de sala e do quiz.`
+          : `Concluíste o ${nivel}.º nível. A tua classificação vai depender das tuas reflexões, do projeto e do quiz.`;
         levelContentEl.innerHTML = buildRecapHtml(nivel, headline, { classify: [], quiz: quizResult });
         const btn = document.createElement('button');
         btn.className = 'complete-btn';
@@ -1936,7 +1947,10 @@
     const links = LEVEL_COPY_LINKS[nivel];
     const perguntas = levelQuestions(nivel);
     const resp = loadResp(nivel);
-    let html = `
+    const semPerguntas = perguntas.length === 0;
+    let html = semPerguntas ? `
+      <div class="stage-title">Documentos — Nível ${nivel}</div>
+      <div class="stage-progress">Lê os documentos e passa o essencial para o caderno. Quando terminares, passa ao projeto.</div>` : `
       <div class="stage-title">Documentos e perguntas — Nível ${nivel}</div>
       <div class="stage-progress">Lê os documentos, passa o essencial para o caderno e responde às perguntas por baixo de cada um. Podes alterar uma resposta até a professora a avaliar.</div>`;
     links.forEach((link, d) => {
@@ -1954,7 +1968,7 @@
       html += `</div>`;
     });
     html += `
-      <button class="opt-btn" id="refresh-aval-btn" type="button" style="width:100%;">↻ Ver avaliações da professora</button>
+      <button class="opt-btn" id="refresh-aval-btn" type="button" style="width:100%;${semPerguntas ? 'display:none;' : ''}">↻ Ver avaliações da professora</button>
       <div class="project-hint" id="aval-msg" style="margin:8px 0 0;"></div>
       <div class="id-error" id="docs-error"></div>
       <button class="complete-btn" id="docs-next-btn">${consulta ? 'Voltar' : 'Passar ao projeto'}</button>`;
