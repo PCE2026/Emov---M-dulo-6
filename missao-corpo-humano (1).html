@@ -854,14 +854,14 @@
     { text:'É ativado quando há perda de volume de líquidos, como em vómitos ou diarreia intensa.', answer:'volume' },
   ];
 
-  const QUIZ_L5 = [
-    { q:'Qual é, em geral, a temperatura corporal central de referência no ser humano?', options:['Aproximadamente 37°C','Aproximadamente 30°C','Aproximadamente 42°C','Aproximadamente 25°C'], correct:0 },
-    { q:'Qual destas NÃO é uma forma de transferência de calor entre o corpo e o ambiente?', options:['Condução','Convecção','Radiação','Digestão'], correct:3 },
-    { q:'A evaporação do suor ajuda o corpo a:', options:['Ganhar calor rapidamente','Perder calor, arrefecendo a pele','Reter mais água','Aumentar a frequência cardíaca'], correct:1 },
-    { q:'O que desencadeia o mecanismo da sede?', options:['A diminuição da temperatura corporal','O aumento da frequência respiratória','O aumento da osmolaridade do sangue ou a diminuição do volume de líquidos corporais','A contração do músculo cardíaco'], correct:2 },
-    { q:'Numa situação de hipertermia (temperatura corporal elevada), o corpo tende a:', options:['Vasodilatar e transpirar, para perder calor','Vasoconstringir e tremer, para reter calor','Parar de produzir urina','Aumentar a digestão'], correct:0 },
-    { q:'Porque é importante regular o equilíbrio hídrico e eletrolítico?', options:['Apenas para controlar a temperatura corporal','Apenas para regular a digestão','Para manter o volume e a composição dos líquidos corporais compatíveis com a vida','Não tem influência no funcionamento do organismo'], correct:2 },
-    { q:'Durante uma prova de longa duração ao sol, um atleta deve beber água regularmente sobretudo para:', options:['Repor os líquidos perdidos pela sudorese e evitar a desidratação','Aumentar a temperatura corporal','Reduzir a frequência cardíaca a zero','Impedir a vasodilatação'], correct:0 },
+  const QUIZ_L5 = [ // adaptado aos documentos do nível (dez. 2026)
+    { q:'Um jogador transpira muito num jogo ao calor e bebe pouca água. Porque é que fica mais sujeito a cãibras?', options:['Perde muito sódio e outros eletrólitos com o suor','O suor aumenta o potássio dentro das células','Os rins deixam de funcionar durante o jogo','As cãibras só aparecem quando se bebe água a mais'], correct:0 },
+    { q:'Depois de um treino intenso com muito suor, qual é a melhor forma de recuperar, segundo o documento?', options:['Esperar 24 horas e só depois beber água','Não beber nada, para evitar cãibras','Beber água com eletrólitos','Comer só alimentos com açúcar'], correct:2 },
+    { q:'Além das cãibras, que outro problema pode ter um atleta que perde muitos eletrólitos com o suor?', options:['Aumento da capacidade pulmonar','Problemas neuromotores, isto é, no controlo dos músculos pelos nervos','Melhoria da digestão','Nenhum, as cãibras são o único problema'], correct:1 },
+    { q:'A água do organismo distribui-se por dois grandes compartimentos. Quais?', options:['Pulmões e estômago','Sangue e ossos','Músculos e pele','Intracelular (dentro das células) e extracelular (fora das células)'], correct:3 },
+    { q:'Qual é o papel dos rins no equilíbrio dos eletrólitos?', options:['Produzem os eletrólitos de que o corpo precisa','Guardam os eletrólitos para os usar durante o exercício','Filtram os eletrólitos do sangue e eliminam na urina a quantidade certa para equilibrar o que entra e o que sai','Não têm qualquer papel nos eletrólitos'], correct:2 },
+    { q:'Porque é que, durante o exercício, os músculos precisam de água para receberem nutrientes?', options:['As trocas de nutrientes entre o sangue e os tecidos precisam de água','A água é o principal nutriente dos músculos','A água arrefece os nutrientes antes de chegarem aos músculos','Não precisam: os nutrientes passam sem água'], correct:0 },
+    { q:'Durante um treino longo, como é que o organismo mantém a concentração certa de eletrólitos?', options:['Produz eletrólitos novos nos músculos','Desloca os eletrólitos para dentro ou para fora das células','Guarda os eletrólitos nos pulmões','Elimina todos os eletrólitos no suor'], correct:1 },
   ];
 
   const CLASSIFY_NUTRIENTS = [
@@ -886,14 +886,14 @@
     { text:'Glândulas salivares.', answer:'anexo' },
   ];
 
-  const QUIZ_L4 = [
-    { q:'Qual a ordem correta das atividades do aparelho digestivo?', options:['Ingestão → Digestão → Condução → Absorção → Armazenamento → Eliminação','Digestão → Ingestão → Absorção → Condução → Eliminação → Armazenamento','Absorção → Ingestão → Digestão → Eliminação → Condução → Armazenamento','Ingestão → Absorção → Digestão → Condução → Eliminação → Armazenamento'], correct:0 },
-    { q:'O que é a "ingestão"?', options:['A entrada dos alimentos no tubo digestivo, através da boca','A passagem dos nutrientes para o sangue','A eliminação dos resíduos não digeridos','A transformação química dos alimentos'], correct:0 },
-    { q:'O que é a "absorção"?', options:['A entrada do alimento na boca','A passagem dos nutrientes do tubo digestivo para o sangue','A eliminação das fezes','O armazenamento de energia no fígado'], correct:1 },
-    { q:'Qual é a principal função dos rins?', options:['Produzir hormonas digestivas','Armazenar os nutrientes absorvidos','Filtrar o sangue e produzir urina, eliminando substâncias em excesso ou tóxicas','Triturar mecanicamente os alimentos'], correct:2 },
-    { q:'O aparelho excretor é responsável por:', options:['Produzir enzimas digestivas','Absorver vitaminas lipossolúveis','Contrair os músculos do tubo digestivo','Eliminar do organismo substâncias que já não são necessárias, como a urina'], correct:3 },
-    { q:'Que órgão produz a bílis, importante para a digestão dos lípidos?', options:['Fígado','Pâncreas','Estômago','Intestino grosso'], correct:0 },
-    { q:'Antes de uma maratona, os atletas costumam fazer uma refeição rica em hidratos de carbono. A razão principal é:', options:['Aumentar as reservas de energia disponíveis para o esforço prolongado','Facilitar a eliminação urinária','Reduzir a absorção de água','Diminuir a necessidade de vitaminas'], correct:0 },
+  const QUIZ_L4 = [ // adaptado aos documentos do nível (dez. 2026)
+    { q:'Antes do treino, um atleta mastiga bem uma barra energética. O que se forma na boca e para onde vai a seguir?', options:['A bílis, que segue para o fígado','O suco pancreático, que segue para o duodeno','O bolo alimentar, que é engolido e levado ao estômago pelo esófago','Um bolo de ar, que segue pela traqueia'], correct:2 },
+    { q:'Uma refeição normal fica 3 a 6 horas no estômago. Um atleta tem jogo às 15h. Qual é a melhor altura para a refeição principal?', options:['Por volta das 11h–12h, para o estômago já estar a esvaziar quando o jogo começar','Às 14h45, para ter energia acabada de comer','Só depois do jogo','A hora não faz diferença'], correct:0 },
+    { q:'Porque é que a maior parte dos nutrientes é absorvida no intestino delgado e não no intestino grosso?', options:['O intestino grosso não tem paredes','O intestino delgado tem uma grande superfície interna, com vilosidades cheias de capilares sanguíneos','Os alimentos passam mais devagar no intestino delgado porque não há movimentos peristálticos','O intestino delgado produz a bílis'], correct:1 },
+    { q:'Um colega diz: «A vesícula biliar produz a bílis.» Tem razão?', options:['Sim: a vesícula produz e lança a bílis no estômago','Não: a bílis é produzida pelo pâncreas','Sim, e a bílis serve para produzir insulina','Não: a bílis é segregada pelo fígado; a vesícula biliar só a guarda'], correct:3 },
+    { q:'Depois de uma refeição rica em açúcar, que órgão lança insulina no sangue para manter normal a quantidade de açúcar?', options:['Vesícula biliar','Estômago','Pâncreas','Rins'], correct:2 },
+    { q:'Durante um jogo, um atleta bebe muita água. Qual é o caminho que essa água percorre, depois de filtrada, até sair como urina?', options:['Bexiga → rins → uretra → ureteres','Rins → ureteres → bexiga → uretra','Rins → uretra → bexiga → ureteres','Ureteres → rins → bexiga → uretra'], correct:1 },
+    { q:'Num treino ao sol, o que faz o corpo para não aquecer demasiado?', options:['Contrai os vasos da pele e provoca tremores','Arrepia os pelos (piloereção) para reter calor','Produz mais calor nos músculos','Estimula as glândulas sudoríparas e dilata os vasos da pele'], correct:3 },
   ];
 
   const CLASSIFY_ZONE = [
@@ -929,14 +929,14 @@
     { text:'Obstrução ou bloqueio parcial das vias aéreas.', answer:'diminui' },
   ];
 
-  const QUIZ_L3 = [
-    { q:'O que é a hematose?', options:['A troca de O2 e CO2 entre o ar alveolar e o sangue','A produção de glóbulos vermelhos nos pulmões','A filtração do ar nas fossas nasais','A contração do diafragma'], correct:0 },
-    { q:'O que é a capacidade vital?', options:['O ar que fica sempre nos pulmões e nunca sai','O volume de um único ciclo respiratório normal','O volume máximo de ar mobilizado numa inspiração forçada seguida de expiração forçada','A frequência respiratória máxima possível'], correct:2 },
-    { q:'O volume residual é:', options:['O ar que fica sempre nos pulmões, mesmo após uma expiração forçada','O ar inspirado numa respiração normal','O ar extra que se consegue inspirar após uma inspiração normal','O ar total que os pulmões conseguem conter'], correct:0 },
-    { q:'O que representa o VO2 máx?', options:['O volume total dos pulmões','O consumo máximo de oxigénio que o organismo consegue utilizar durante o esforço físico','A frequência respiratória em repouso','A quantidade de CO2 expirado por minuto'], correct:1 },
-    { q:'Durante o esforço físico, o que acontece geralmente à frequência respiratória e ao volume corrente?', options:['Ambos aumentam, para elevar a ventilação pulmonar','Ambos diminuem, para poupar energia','A frequência respiratória diminui e o volume corrente aumenta','Mantêm-se sempre inalterados'], correct:0 },
-    { q:'Qual a relação entre o aparelho respiratório e o aparelho circulatório?', options:['Não têm qualquer relação direta','O respiratório fornece O2 ao sangue e remove CO2; o circulatório transporta esses gases pelo corpo','O circulatório produz o ar que o respiratório utiliza','O respiratório substitui o circulatório durante o esforço físico'], correct:1 },
-    { q:'Um nadador de elite treina a respiração para aumentar a sua capacidade vital. Isso permite-lhe:', options:['Mobilizar um maior volume de ar por ciclo respiratório','Reduzir a frequência cardíaca a zero','Eliminar a necessidade de oxigénio','Aumentar apenas a frequência respiratória, sem mudar o volume'], correct:0 },
+  const QUIZ_L3 = [ // adaptado aos documentos do nível (dez. 2026)
+    { q:'Se uma parte dos alvéolos de um atleta ficasse bloqueada (por exemplo, por uma infeção), porque é que ele se cansaria mais depressa a correr?', options:['O ar deixaria de passar pela traqueia','Haveria menos alvéolos para a hematose, por isso passaria menos oxigénio para o sangue','O coração deixaria de bater','Os músculos deixariam de produzir CO₂'], correct:1 },
+    { q:'Num sprint, um atleta inspira pela boca. Qual é o caminho do ar até aos alvéolos?', options:['Boca → laringe → faringe → brônquios → traqueia → alvéolos → bronquíolos','Boca → esófago → traqueia → bronquíolos → brônquios → alvéolos','Boca → faringe → laringe → traqueia → brônquios → bronquíolos → alvéolos','Boca → faringe → traqueia → alvéolos → bronquíolos → brônquios'], correct:2 },
+    { q:'Mesmo depois de expirares com toda a força, fica sempre ar nos pulmões (volume residual). Qual é a vantagem?', options:['Os alvéolos não fecham e a troca de gases continua entre respirações','Serve de reserva para correr sem respirar','Impede a entrada de ar frio','Não tem nenhuma utilidade'], correct:0 },
+    { q:'Durante um esforço intenso, o consumo de oxigénio pode subir até 3 a 4 litros por minuto. O que tem de acontecer à respiração para isso ser possível?', options:['A respiração fica mais lenta, para poupar oxigénio','Deixamos de expirar CO₂','Nada muda, porque os pulmões têm oxigénio guardado','Aumentam o número de ciclos por minuto e o volume respiratório, para entrar mais ar nos pulmões'], correct:3 },
+    { q:'Sentado na aula, um colega conta 16 respirações num minuto. O que podes concluir?', options:['Está a respirar depressa demais e devia parar a atividade','Está dentro do normal para um adulto saudável em repouso','Está a respirar devagar demais','Só se pode saber medindo o volume residual'], correct:1 },
+    { q:'No fim de uma expiração normal, um atleta ainda consegue soprar com força e expulsar mais ar. Como se chama esse ar extra?', options:['Volume residual','Volume respiratório','Reserva expiratória','Reserva inspiratória'], correct:2 },
+    { q:'Um nadador treina para aumentar a sua reserva inspiratória. Numa prova de 50 m, em que quase não respira, porque é que isso o ajuda?', options:['Em cada inspiração mete mais ar nos pulmões e tem mais oxigénio disponível entre respirações','Deixa de precisar de oxigénio','O coração passa a bater menos vezes durante a prova','Consegue respirar debaixo de água'], correct:0 },
   ];
 
   const CLASSIFY_CIRC = [
